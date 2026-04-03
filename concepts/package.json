@@ -1,0 +1,39 @@
+{
+  "name": "ai",
+  "version": "1.0.0",
+  "description": "CLI tool for chatting with local Ollama LLM",
+  "bin": {
+    "ai": "./bin/ai.js"
+  },
+  "scripts": {
+    "web-crawler": "tsx src/web-crawler.ts",
+    "llm-agent": "tsx src/llm-agent.ts",
+    "llm-skills": "tsx src/llm-skills.ts",
+    "print-skills-readme": "tsx src/print-skills-readme.ts",
+    "print-skills-readme:sh": "bash scripts/print-skills-readme.sh",
+    "tool-call": "tsx src/tool-call.ts",
+    "dev": "tsx src/chat.ts",
+    "build": "esbuild src/chat.ts --bundle --platform=node --format=cjs --outfile=bin/ai.js --external:ollama --external:commander",
+    "start": "node bin/ai.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cli",
+    "ollama",
+    "llm",
+    "ai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "dependencies": {
+    "commander": "^14.0.0",
+    "ollama": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
